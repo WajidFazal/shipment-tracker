@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Shipment Tracker</title>
+    <style>
+        /* Reset and general styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Tracker section */
+        .tracker-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Tracking details */
+        .tracking-details {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-left: 5px solid #007bff;
+            border-radius: 6px;
+            display: none;
+        }
+        .tracking-details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>German Shipment Tracker</h1>
+    </header>
+
+    <section class="hero">
+        <h2>Track Your Heavy Material Shipment</h2>
+        <p>Enter your tracking number to get the latest update from our German logistics partners.</p>
+
+        <div class="tracker-container">
+            <input type="text" id="trackingNumber" placeholder="Enter Tracking Number">
+            <button onclick="trackShipment()">Track Shipment</button>
+
+            <div class="tracking-details" id="trackingDetails">
+                <p><strong>Company Name:</strong> <span id="companyName"></span></p>
+                <p><strong>Tracking Number:</strong> <span id="trackingNumDisplay"></span></p>
+                <p><strong>Status:</strong> <span id="status"></span></p>
+                <p><strong>Origin:</strong> <span id="origin"></span></p>
+                <p><strong>Destination:</strong> <span id="destination"></span></p>
+                <p><strong>Estimated Delivery:</strong> <span id="delivery"></span></p>
+                <p style="color: red; font-weight: bold;">Note: Your shipment is currently on hold for a week.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 German Shipment Tracker. All Rights Reserved.
+    </footer>
+
+    <script>
+        function trackShipment() {
+            const trackingNumber = document.getElementById('trackingNumber').value.trim();
+
+            if (trackingNumber === '') {
+                alert('Please enter a tracking number!');
+                return;
+            }
+
+            // Dummy data for demonstration
+            const shipmentData = {
+                companyName: "Deutsche Post DHL",
+                trackingNumber: trackingNumber,
+                status: "On Hold",
+                origin: "Hamburg, Germany",
+                destination: "Frankfurt, Germany",
+                delivery: "2025-10-01 (Delayed)"
+            };
+
+            document.getElementById('companyName').innerText = shipmentData.companyName;
+            document.getElementById('trackingNumDisplay').innerText = shipmentData.trackingNumber;
+            document.getElementById('status').innerText = shipmentData.status;
+            document.getElementById('origin').innerText = shipmentData.origin;
+            document.getElementById('destination').innerText = shipmentData.destination;
+            document.getElementById('delivery').innerText = shipmentData.delivery;
+
+            document.getElementById('trackingDetails').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
